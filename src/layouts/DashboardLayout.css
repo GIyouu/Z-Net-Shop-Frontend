@@ -1,0 +1,48 @@
+.dashboard-layout {
+  min-height: 100vh;
+  background: #f8f9fa;
+  position: relative;
+}
+
+/* Backdrop gelap (di luar sidebar) */
+.sidebar-backdrop {
+  position: fixed;
+  inset: 64px 0 0 0; /* Mulai dari bawah navbar */
+  background: rgba(0, 0, 0, 0.3);
+  z-index: 998;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s;
+  backdrop-filter: blur(2px);
+}
+
+.sidebar-backdrop.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.dashboard-wrapper {
+  display: flex;
+  position: relative;
+}
+
+.dashboard-content {
+  flex: 1;
+  padding: 2rem;
+  transition: margin-left 0.3s ease;
+  width: 100%;
+}
+
+/* Geser konten kalau sidebar muncul (Desktop) */
+@media (min-width: 1024px) {
+  .dashboard-content.shifted {
+    margin-left: 280px; /* Lebar sidebar */
+  }
+}
+
+/* Mobile: Konten tidak geser (sidebar menumpuk/overlay) */
+@media (max-width: 1023px) {
+  .dashboard-content {
+    margin-left: 0 !important;
+  }
+}
